@@ -8,7 +8,41 @@
   </head>
   <body>
     <div id="app">
-      <h1>Landlord Ledger</h1>
+      <form>
+        <div>
+          <label for="date">日付</label>
+          <input id="date" type="date" required />
+        </div>
+
+        <div>
+          <label for="type">種類</label>
+          <select id="type">
+            <option value="income">収入</option>
+            <option value="expense">支出</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="category">項目</label>
+          <input id="category" type="text" placeholder="家賃、修繕費など" required />
+        </div>
+
+        <div>
+          <label for="amount">金額</label>
+          <input id="amount" type="number" min="0" required />
+        </div>
+
+        <div>
+          <label for="memo">メモ</label>
+          <input id="memo" type="text" />
+        </div>
+
+        <div>
+          <button type="submit">追加</button>
+        </div>
+      </form>
+
+      <ul id="entry-list"></ul>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>
