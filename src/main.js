@@ -24,5 +24,23 @@ form.addEventListener("submit", (event) => {
   };
 
   entries.push(entry);
-  console.log(entries);
+  render();
+  form.reset();
 });
+
+function render() {
+  list.innerHTML = "";
+
+  entries.forEach((entry) => {
+    let typeLabel;
+    if (entry.type === "income") {
+      typeLabel = "収入";
+    } else {
+      typeLabel = "支出";
+    }
+
+    const li = document.createElement("li");
+    li.textContent = `${entry.date} ${typeLabel} ${entry.category} ${entry.amount}円 ${entry.memo}`;
+    list.appendChild(li);
+  });
+}
