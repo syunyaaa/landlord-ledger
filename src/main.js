@@ -3,7 +3,7 @@ import "./style.css";
 const form = document.querySelector("#entry-form");
 const list = document.querySelector("#entry-list");
 
-const entries = [];
+let entries = [];
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -41,6 +41,16 @@ function render() {
 
     const li = document.createElement("li");
     li.textContent = `${entry.date} ${typeLabel} ${entry.category} ${entry.amount}円 ${entry.memo}`;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "削除";
+
+    deleteButton.addEventListener("click", () => {
+      entries = entries.filter((e) => entry.id !== e.id);
+      render();
+    });
+
+    li.appendChild(deleteButton);
     list.appendChild(li);
   });
 }
