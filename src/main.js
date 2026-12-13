@@ -5,6 +5,12 @@ const list = document.querySelector("#entry-list");
 
 let entries = [];
 
+const saved = localStorage.getItem("entries");
+
+if (saved !== null) {
+  entries = JSON.parse(saved);
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -24,6 +30,7 @@ form.addEventListener("submit", (event) => {
   };
 
   entries.push(entry);
+  saveEntries();
   render();
   form.reset();
 });
@@ -47,6 +54,7 @@ function render() {
 
     deleteButton.addEventListener("click", () => {
       entries = entries.filter((e) => entry.id !== e.id);
+      saveEntries();
       render();
     });
 
@@ -54,3 +62,9 @@ function render() {
     list.appendChild(li);
   });
 }
+
+function saveEntries() {
+  localStorage.setItem("entries", JSON.stringify(entries));
+}
+
+render();
