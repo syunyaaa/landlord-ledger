@@ -2,6 +2,7 @@ import "./style.css";
 
 const form = document.querySelector("#entry-form");
 const list = document.querySelector("#entry-list");
+const submitButton = document.querySelector("#submit-button");
 
 let entries = [];
 
@@ -10,6 +11,8 @@ const saved = localStorage.getItem("entries");
 if (saved !== null) {
   entries = JSON.parse(saved);
 }
+
+let editingId = null;
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -20,19 +23,39 @@ form.addEventListener("submit", (event) => {
   const amount = Number(document.querySelector("#amount").value);
   const memo = document.querySelector("#memo").value;
 
-  const entry = {
-    id: Date.now().toString(),
-    date: date,
-    type: type,
-    category: category,
-    amount: amount,
-    memo: memo,
-  };
+  if (editingId === null) {
+    const entry = {
+      id: Date.now().toString(),
+      date: date,
+      type: type,
+      category: category,
+      amount: amount,
+      memo: memo,
+    };
 
-  entries.push(entry);
+    entries.push(entry);
+  } else {
+    entries = entries.map((e) => {
+      if (e.id === editingId) {
+        return {
+          id: editingId,
+          date: date,
+          type: type,
+          category: category,
+          amount: amount,
+          memo: memo,
+        };
+      } else {
+        return e;
+      }
+    });
+    editingId = null;
+  }
+
   saveEntries();
   render();
   form.reset();
+  submitButton.textContent = "追加";
 });
 
 function render() {
@@ -52,12 +75,31 @@ function render() {
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "削除";
 
+    const editButton = document.createElement("button");
+    editButton.textContent = "編集";
+
     deleteButton.addEventListener("click", () => {
       entries = entries.filter((e) => entry.id !== e.id);
+      if (entry.id === editingId) {
+        editingId = null;
+        submitButton.textContent = "追加";
+        form.reset();
+      }
       saveEntries();
       render();
     });
 
+    editButton.addEventListener("click", () => {
+      document.querySelector("#date").value = entry.date;
+      document.querySelector("#type").value = entry.type;
+      document.querySelector("#category").value = entry.category;
+      document.querySelector("#amount").value = entry.amount;
+      document.querySelector("#memo").value = entry.memo;
+      editingId = entry.id;
+      submitButton.textContent = "更新";
+    });
+
+    li.appendChild(editButton);
     li.appendChild(deleteButton);
     list.appendChild(li);
   });
