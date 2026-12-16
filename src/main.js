@@ -3,6 +3,9 @@ import "./style.css";
 const form = document.querySelector("#entry-form");
 const list = document.querySelector("#entry-list");
 const submitButton = document.querySelector("#submit-button");
+const totalIncomeText = document.querySelector("#total-income");
+const totalExpenseText = document.querySelector("#total-expense");
+const balanceText = document.querySelector("#balance");
 
 let entries = [];
 
@@ -59,12 +62,17 @@ form.addEventListener("submit", (event) => {
 function render() {
   list.innerHTML = "";
 
+  let totalIncome = 0;
+  let totalExpense = 0;
+
   entries.forEach((entry) => {
     let typeLabel;
     if (entry.type === "income") {
       typeLabel = "収入";
+      totalIncome += entry.amount;
     } else {
       typeLabel = "支出";
+      totalExpense += entry.amount;
     }
 
     const li = document.createElement("li");
@@ -99,6 +107,12 @@ function render() {
     li.appendChild(deleteButton);
     list.appendChild(li);
   });
+
+  const balance = totalIncome - totalExpense;
+
+  totalIncomeText.textContent = totalIncome;
+  totalExpenseText.textContent = totalExpense;
+  balanceText.textContent = balance;
 }
 
 function saveEntries() {
