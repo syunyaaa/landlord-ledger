@@ -49,13 +49,11 @@ form.addEventListener("submit", (event) => {
         return e;
       }
     });
-    editingId = null;
   }
 
   saveEntries();
   render();
-  form.reset();
-  submitButton.textContent = "追加";
+  resetForm();
 });
 
 function render() {
@@ -81,9 +79,7 @@ function render() {
     deleteButton.addEventListener("click", () => {
       entries = entries.filter((e) => entry.id !== e.id);
       if (entry.id === editingId) {
-        editingId = null;
-        submitButton.textContent = "追加";
-        form.reset();
+        resetForm();
       }
       saveEntries();
       render();
@@ -107,6 +103,12 @@ function render() {
 
 function saveEntries() {
   localStorage.setItem("entries", JSON.stringify(entries));
+}
+
+function resetForm() {
+  editingId = null;
+  submitButton.textContent = "追加";
+  form.reset();
 }
 
 render();
