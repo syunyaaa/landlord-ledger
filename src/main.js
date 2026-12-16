@@ -76,7 +76,7 @@ function render() {
     }
 
     const li = document.createElement("li");
-    li.textContent = `${entry.date} ${typeLabel} ${entry.category} ${entry.amount}円 ${entry.memo}`;
+    li.textContent = `${entry.date} ${typeLabel} ${entry.category} ${entry.amount.toLocaleString("ja-JP")}円 ${entry.memo}`;
 
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "削除";
@@ -110,9 +110,9 @@ function render() {
 
   const balance = totalIncome - totalExpense;
 
-  totalIncomeText.textContent = totalIncome;
-  totalExpenseText.textContent = totalExpense;
-  balanceText.textContent = balance;
+  totalIncomeText.textContent = totalIncome.toLocaleString("ja-JP");
+  totalExpenseText.textContent = totalExpense.toLocaleString("ja-JP");
+  balanceText.textContent = balance.toLocaleString("ja-JP");
 }
 
 function saveEntries() {
