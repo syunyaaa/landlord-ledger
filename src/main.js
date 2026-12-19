@@ -6,6 +6,7 @@ const submitButton = document.querySelector("#submit-button");
 const totalIncomeText = document.querySelector("#total-income");
 const totalExpenseText = document.querySelector("#total-expense");
 const balanceText = document.querySelector("#balance");
+const monthFilter = document.querySelector("#month-filter");
 
 let entries = [];
 
@@ -59,13 +60,19 @@ form.addEventListener("submit", (event) => {
   resetForm();
 });
 
+monthFilter.addEventListener("change", () => {
+  render();
+});
+
 function render() {
   list.innerHTML = "";
 
   let totalIncome = 0;
   let totalExpense = 0;
 
-  entries.forEach((entry) => {
+  const visibleEntries = entries.filter((e) => e.date.startsWith(monthFilter.value));
+
+  visibleEntries.forEach((entry) => {
     let typeLabel;
     if (entry.type === "income") {
       typeLabel = "収入";
