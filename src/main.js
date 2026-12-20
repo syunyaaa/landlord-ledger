@@ -7,16 +7,39 @@ const totalIncomeText = document.querySelector("#total-income");
 const totalExpenseText = document.querySelector("#total-expense");
 const balanceText = document.querySelector("#balance");
 const monthFilter = document.querySelector("#month-filter");
+const propertyForm = document.querySelector("#property-form");
+const propertyName = document.querySelector("#property-name");
+const propertySelect = document.querySelector("#property-select");
 
+let properties = [];
 let entries = [];
 
+const savedProperties = localStorage.getItem("properties");
 const saved = localStorage.getItem("entries");
+
+if (savedProperties !== null) {
+  properties = JSON.parse(savedProperties);
+}
 
 if (saved !== null) {
   entries = JSON.parse(saved);
 }
 
 let editingId = null;
+
+propertyForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const property = {
+    id: Date.now().toString(),
+    name: propertyName.value,
+  };
+
+  properties.push(property);
+  saveProperties();
+  renderPropertyOptions();
+  propertyForm.reset();
+});
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -63,6 +86,17 @@ form.addEventListener("submit", (event) => {
 monthFilter.addEventListener("change", () => {
   render();
 });
+
+function renderPropertyOptions() {
+  propertySelect.innerHTML = "";
+
+  properties.forEach((property) => {
+    const option = document.createElement("option");
+    option.textContent = property.name;
+    option.value = property.id;
+    propertySelect.appendChild(option);
+  });
+}
 
 function render() {
   list.innerHTML = "";
@@ -122,6 +156,10 @@ function render() {
   balanceText.textContent = balance.toLocaleString("ja-JP");
 }
 
+function saveProperties() {
+  localStorage.setItem("properties", JSON.stringify(properties));
+}
+
 function saveEntries() {
   localStorage.setItem("entries", JSON.stringify(entries));
 }
@@ -132,4 +170,5 @@ function resetForm() {
   form.reset();
 }
 
+renderPropertyOptions();
 render();
