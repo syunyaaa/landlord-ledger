@@ -25,7 +25,12 @@ if (saved !== null) {
   entries = JSON.parse(saved);
 }
 
+let selectedPropertyId = null;
 let editingId = null;
+
+if (properties.length > 0) {
+  selectedPropertyId = properties[0].id;
+}
 
 propertyForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -35,10 +40,17 @@ propertyForm.addEventListener("submit", (event) => {
     name: propertyName.value,
   };
 
+  selectedPropertyId = property.id;
+
   properties.push(property);
   saveProperties();
   renderPropertyOptions();
   propertyForm.reset();
+});
+
+propertySelect.addEventListener("change", () => {
+  selectedPropertyId = propertySelect.value;
+  render();
 });
 
 form.addEventListener("submit", (event) => {
@@ -96,6 +108,8 @@ function renderPropertyOptions() {
     option.value = property.id;
     propertySelect.appendChild(option);
   });
+
+  propertySelect.value = selectedPropertyId;
 }
 
 function render() {
