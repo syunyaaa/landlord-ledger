@@ -65,6 +65,7 @@ form.addEventListener("submit", (event) => {
   if (editingId === null) {
     const entry = {
       id: Date.now().toString(),
+      propertyId: selectedPropertyId,
       date: date,
       type: type,
       category: category,
@@ -78,6 +79,7 @@ form.addEventListener("submit", (event) => {
       if (e.id === editingId) {
         return {
           id: editingId,
+          propertyId: e.propertyId,
           date: date,
           type: type,
           category: category,
@@ -118,7 +120,7 @@ function render() {
   let totalIncome = 0;
   let totalExpense = 0;
 
-  const visibleEntries = entries.filter((e) => e.date.startsWith(monthFilter.value));
+  const visibleEntries = entries.filter((e) => e.date.startsWith(monthFilter.value) && e.propertyId === selectedPropertyId);
 
   visibleEntries.forEach((entry) => {
     let typeLabel;
