@@ -51,6 +51,7 @@ propertyForm.addEventListener("submit", (event) => {
 propertySelect.addEventListener("change", () => {
   selectedPropertyId = propertySelect.value;
   render();
+  resetForm();
 });
 
 form.addEventListener("submit", (event) => {
