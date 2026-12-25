@@ -57,6 +57,11 @@ propertySelect.addEventListener("change", () => {
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
+  if (selectedPropertyId === null) {
+    alert("先に物件を登録してください");
+    return;
+  }
+
   const date = document.querySelector("#date").value;
   const type = document.querySelector("#type").value;
   const category = document.querySelector("#category").value;
