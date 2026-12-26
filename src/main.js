@@ -45,7 +45,9 @@ propertyForm.addEventListener("submit", (event) => {
   properties.push(property);
   saveProperties();
   renderPropertyOptions();
+  render();
   propertyForm.reset();
+  resetForm();
 });
 
 propertySelect.addEventListener("change", () => {
