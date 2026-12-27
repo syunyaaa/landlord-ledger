@@ -9,6 +9,7 @@ const balanceText = document.querySelector("#balance");
 const monthFilter = document.querySelector("#month-filter");
 const propertyForm = document.querySelector("#property-form");
 const propertyName = document.querySelector("#property-name");
+const propertyPrice = document.querySelector("#property-price");
 const propertySelect = document.querySelector("#property-select");
 
 let properties = [];
@@ -38,6 +39,7 @@ propertyForm.addEventListener("submit", (event) => {
   const property = {
     id: Date.now().toString(),
     name: propertyName.value,
+    price: Number(propertyPrice.value),
   };
 
   selectedPropertyId = property.id;
